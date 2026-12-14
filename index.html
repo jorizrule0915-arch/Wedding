@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nicca &amp; Jasper — The Wedding Issue · December 30, 2026</title>
-<meta name="description" content="Nicca Tesado &amp; Jasper Leuterio — Wednesday, December 30, 2026 · 2:00 PM · PLC, Brgy. Patin-ay, Prosperidad, Agusan del Sur">
+<title>Jasper &amp; Nicca — The Wedding Issue · December 30, 2026</title>
+<meta name="description" content="Jasper Leuterio &amp; Nicca Tesado — Wednesday, December 30, 2026 · 2:00 PM · PLC, Brgy. Patin-ay, Prosperidad, Agusan del Sur">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -114,14 +114,15 @@ html.locked,html.locked body{overflow:hidden}
 .js .intro{display:flex}
 .intro.leaving{opacity:0;transform:translateY(-4%) scale(1.03);pointer-events:none}
 .intro-kicker{color:var(--gold-ink)}
-.intro-names{font-family:var(--display);font-size:clamp(28px,5.6vw,50px);font-weight:500;line-height:1;letter-spacing:-.02em;text-transform:uppercase;font-variation-settings:"opsz" 96}
-.intro-names i{font-style:italic;font-weight:400;text-transform:none;color:var(--sage);margin:0 .08em}
+.intro-names{font-family:var(--display);font-size:clamp(26px,4.6vh,44px);font-weight:500;line-height:1;letter-spacing:-.02em;text-transform:uppercase;font-variation-settings:"opsz" 96}
+.intro-names span,.intro-names i{display:block}
+.intro-names i{font-style:italic;font-weight:400;text-transform:none;color:var(--sage);font-size:.62em;line-height:.95}
 .intro-hint{display:inline-flex;align-items:center;gap:12px;color:var(--choc-2)}
 .intro-hint::before,.intro-hint::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
 
-.env{position:relative;display:block;flex:none;width:min(92vw,540px,calc((100vh - 190px)*.92));aspect-ratio:764/828;
+.env{position:relative;display:block;flex:none;width:min(92vw,540px,calc((100vh - 250px)*.92));aspect-ratio:764/828;
   padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent}
-@supports (height:100svh){.env{width:min(92vw,540px,calc((100svh - 190px)*.92))}}
+@supports (height:100svh){.env{width:min(92vw,540px,calc((100svh - 250px)*.92))}}
 .env:focus-visible{outline-offset:10px}
 .env span,.env svg{position:absolute;display:block}
 .env .lift{transition:translate .9s cubic-bezier(.2,.7,.2,1)}
@@ -216,23 +217,14 @@ html.locked,html.locked body{overflow:hidden}
    CONTENTS
    ========================================================= */
 .contents{background:var(--paper)}
-.toc-grid{display:grid;gap:56px}
-.toc-h{font-size:clamp(68px,17vw,150px)}
-.toc{margin-top:30px;border-top:2px solid var(--ink)}
-.toc li{border-bottom:1px solid rgba(27,20,15,.35)}
-.toc a{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;text-decoration:none;transition:padding .25s ease}
-.toc a:hover{padding-left:8px}
-.toc .n{font-family:var(--display);font-size:34px;line-height:1;font-style:italic;color:var(--oxblood)}
-.toc .t{font-family:var(--display);font-size:clamp(22px,3vw,28px);line-height:1.1;font-weight:500}
-.toc .t small{display:block;font-family:var(--body);font-style:italic;font-size:18px;color:var(--choc-2);margin-top:4px;font-weight:500}
-.toc .arr{font-family:var(--label);font-size:12px;letter-spacing:.2em}
-.letter{border:1px solid var(--ink);padding:34px 28px;background:var(--cream);position:relative}
+.letter-wrap{max-width:660px;margin:0 auto}
+.letter{border:1px solid var(--ink);padding:clamp(30px,7vw,56px) clamp(22px,6vw,52px);background:var(--cream);position:relative;text-align:center}
 .letter::before{content:"";position:absolute;inset:6px;border:1px solid rgba(27,20,15,.3);pointer-events:none}
 .letter .kicker{display:block;margin-bottom:18px}
-.letter .who{font-family:var(--display);font-size:clamp(34px,5.4vw,54px);line-height:1;letter-spacing:-.02em;margin:10px 0 16px}
+.letter .who{font-family:var(--display);font-size:clamp(34px,9.6vw,58px);overflow-wrap:break-word;line-height:1;letter-spacing:-.02em;margin:10px 0 16px}
 .letter .who i{display:block;font-weight:400;font-size:.62em;color:var(--sage);margin:6px 0}
-.letter p{font-size:21px}
-.letter .when{margin-top:20px;padding-top:18px;border-top:1px solid rgba(27,20,15,.3);font-family:var(--display);font-size:22px;line-height:1.35}
+.letter p{font-size:clamp(19px,4.8vw,22px)}
+.letter .when{margin-top:22px;padding-top:20px;border-top:1px solid rgba(27,20,15,.3);font-family:var(--display);font-size:clamp(19px,5vw,24px);line-height:1.4}
 .sig{font-family:var(--script);font-size:46px;line-height:1;margin-top:18px;color:var(--choc)}
 .now{position:relative;display:flex;align-items:center;gap:16px;width:100%;margin-top:22px;padding:14px 16px 18px;border:0;text-align:left;cursor:pointer;background:var(--ink);color:var(--cream);text-decoration:none;transition:background .2s}
 .now:hover{background:var(--choc)}
@@ -245,9 +237,9 @@ html.locked,html.locked body{overflow:hidden}
 .now .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(250,245,234,.15)}
 .now .bar i{display:block;height:100%;width:0;background:var(--sage-2)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.now b{display:block;font-family:var(--display);font-size:22px;font-weight:500;font-style:italic;line-height:1.1}
+.now b{display:block;font-family:var(--display);font-size:clamp(18px,5vw,22px);font-weight:500;font-style:italic;line-height:1.1}
 .now .label{font-size:10.5px;color:#d9c79a}
-@media(min-width:900px){.toc-grid{grid-template-columns:1.35fr 1fr;gap:72px;align-items:start}}
+
 
 /* =========================================================
    DETAILS (bold dark spread)
@@ -449,6 +441,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 .back h2{font-size:clamp(70px,16vw,200px);line-height:.82}
 .back h2 em{display:block;color:var(--sage-2)}
 .back .script{font-size:clamp(48px,9vw,84px);line-height:1;margin-top:34px}
+.back .script.stack span{display:block;font-size:.6em;line-height:1.1;color:var(--sage-2)}
 .back p{margin-top:20px}
 .back .label{color:#d9c79a}
 
@@ -473,7 +466,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 <!-- ===================== ENVELOPE INTRO ===================== -->
 <div class="intro" id="intro">
   <span class="label intro-kicker">You are invited to the wedding of</span>
-  <p class="intro-names">Nicca<i>&amp;</i>Jasper</p>
+  <p class="intro-names"><span>Jasper</span><i>&amp;</i><span>Nicca</span></p>
   <button type="button" class="env" id="env" aria-label="Open the invitation">
     <span class="env-back"></span>
     <svg class="lily lift" viewBox="0 0 120 240" aria-hidden="true">
@@ -511,7 +504,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
       <path d="M0 440 L410 262 L820 440Z" fill="url(#eb)" filter="url(#eb2)"/>
       <path d="M0 440 L410 262 L820 440" fill="none" stroke="#fffdf8" stroke-width="1" vector-effect="non-scaling-stroke"/>
     </svg>
-    <span class="seal"><b>N&amp;J</b></span>
+    <span class="seal"><b>J&amp;N</b></span>
     <svg class="pearls" id="pearls" viewBox="0 0 300 470" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs><radialGradient id="pearl" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f3eee5"/><stop offset="1" stop-color="#c8bca6"/></radialGradient></defs>
       <path d="M44 24 C140 4 250 6 262 64 C276 140 224 262 168 336 C128 388 152 452 224 462" fill="none"/>
@@ -523,7 +516,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== NAVIGATION ===================== -->
 <nav class="topnav" id="topnav" aria-label="Main">
-  <a class="brand" href="#cover" aria-label="Back to the cover">N<i>&amp;</i>J</a>
+  <a class="brand" href="#cover" aria-label="Back to the cover">J<i>&amp;</i>N</a>
   <ul class="nav-links">
     <li><a href="#details">Details</a></li>
     <li><a href="#story">Our Story</a></li>
@@ -539,7 +532,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 </nav>
 <div class="navmenu" id="navmenu" aria-label="Sections" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="navmenu-head">
-    <a class="brand" href="#cover">N<i>&amp;</i>J</a>
+    <a class="brand" href="#cover">J<i>&amp;</i>N</a>
     <button type="button" class="nav-toggle" id="nav-close">Close</button>
   </div>
   <ol>
@@ -560,11 +553,11 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 <header class="cover" id="cover">
   <div class="ph" data-file="cover.jpg"><picture>
     <source media="(min-aspect-ratio: 5/4)" srcset="images/cover-wide.jpg">
-    <img src="images/cover.jpg" alt="Nicca and Jasper in their prenup portrait" fetchpriority="high">
+    <img src="images/cover.jpg" alt="Jasper and Nicca in their prenup portrait" fetchpriority="high">
   </picture></div>
 
   <div class="strap"><span>Vol. I · No. 1</span><span>The Wedding Issue</span><span>December 2026</span></div>
-  <h1 class="masthead" id="masthead" aria-label="Nicca and Jasper">Nicca<i>&amp;</i>Jasper</h1>
+  <h1 class="masthead" id="masthead" aria-label="Jasper and Nicca">Jasper<i>&amp;</i>Nicca</h1>
   <p class="cover-date">Wednesday · 12 · 30 · 2026</p>
 
   <div class="cover-body">
@@ -598,32 +591,17 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <main>
 <!-- ===================== CONTENTS ===================== -->
-<section class="page contents" id="contents" aria-labelledby="toc-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>Contents</span><span>p. 02</span></div>
-  <div class="wrap toc-grid">
+<section class="page contents" id="contents" aria-labelledby="letter-h">
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>A Letter</span><span>p. 02</span></div>
+  <div class="wrap letter-wrap">
     <div class="rv">
-      <span class="kicker">In this issue</span>
-      <h2 class="display toc-h" id="toc-h">Con<em>tents</em></h2>
-      <ol class="toc">
-        <li><a href="#details"><span class="n">03</span><span class="t">The Details<small>Date, time, place — and the countdown.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#story"><span class="n">04</span><span class="t">God’s Perfect Timing<small>How a question about Hugyaw became a lifetime.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#entourage"><span class="n">05</span><span class="t">The Entourage<small>The people standing beside us.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#verses"><span class="n">06</span><span class="t">Our Life Verses<small>The words we build on.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#etiquette"><span class="n">07</span><span class="t">The In &amp; Out List<small>A gentle reminder for the day.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#dress"><span class="n">08</span><span class="t">The Edit: Dress Code<small>Sage green &amp; chocolate brown.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#gift"><span class="n">09</span><span class="t">Gift Guide</span><span class="arr">→</span></a></li>
-        <li><a href="#rsvp"><span class="n">10</span><span class="t">RSVP<small>Kindly reply.</small></span><span class="arr">→</span></a></li>
-        <li><a href="#gallery"><span class="n">11</span><span class="t">The Prenup Portfolio</span><span class="arr">→</span></a></li>
-      </ol>
-    </div>
-    <aside class="rv">
       <div class="letter">
-        <span class="kicker">Letter from the couple</span>
+        <h2 class="kicker" id="letter-h">Letter from the couple</h2>
         <p>Together with their families</p>
-        <p class="who">Nicca Tesado <i>&amp;</i> Jasper Leuterio</p>
+        <p class="who">Jasper Leuterio <i>&amp;</i> Nicca Tesado</p>
         <p>invite you to celebrate the day God brings us together as husband and wife.</p>
         <p class="when">Wednesday, December 30, 2026<br>at 2:00 PM<br>PLC, Brgy. Patin-ay, Prosperidad,<br>Agusan del Sur</p>
-        <p class="sig">Nicca &amp; Jasper</p>
+        <p class="sig">Jasper &amp; Nicca</p>
       </div>
       <button type="button" class="now" id="song-btn" aria-pressed="false" aria-label="Play Pahuway by Sherwin Fugoso">
         <svg viewBox="0 0 60 60" aria-hidden="true">
@@ -642,13 +620,13 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
         <span class="bar" aria-hidden="true"><i id="song-bar"></i></span>
       </button>
       <audio id="song" src="audio/pahuway.mp3" preload="none"></audio>
-    </aside>
+    </div>
   </div>
 </section>
 
 <!-- ===================== DETAILS ===================== -->
 <section class="page details" id="details" aria-labelledby="details-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>The Details</span><span>p. 03</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>The Details</span><span>p. 03</span></div>
   <div class="wrap">
     <span class="kicker rv">Save the date</span>
     <h2 class="sr" id="details-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Wedding Details</h2>
@@ -675,7 +653,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== FEATURE STORY ===================== -->
 <article class="page story" id="story" aria-labelledby="story-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>The Feature</span><span>p. 04</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>The Feature</span><span>p. 04</span></div>
   <div class="wrap">
     <header class="story-head rv">
       <span class="kicker">Our story</span>
@@ -687,7 +665,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
     <div class="story-grid">
       <figure class="story-photo rv">
         <div class="ph" data-file="story.jpg"><img src="images/story.jpg" alt="Nicca in a gold gown and Jasper in a navy suit on a wooden staircase" style="object-position:50% 30%"></div>
-        <figcaption>Nicca &amp; Jasper, photographed for their prenup.</figcaption>
+        <figcaption>Jasper &amp; Nicca, photographed for their prenup.</figcaption>
       </figure>
 
       <div class="story-text rv">
@@ -717,7 +695,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== ENTOURAGE ===================== -->
 <section class="page cast" id="entourage" aria-labelledby="cast-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>Masthead</span><span>p. 05</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>Masthead</span><span>p. 05</span></div>
   <div class="wrap">
     <header class="cast-head rv">
       <span class="kicker">The masthead</span>
@@ -799,27 +777,27 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== LIFE VERSES ===================== -->
 <section class="page verses" id="verses" aria-labelledby="verses-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>Life Verses</span><span>p. 06</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>Life Verses</span><span>p. 06</span></div>
   <div class="wrap">
     <h2 class="kicker" id="verses-h" style="text-align:center;margin-bottom:56px">Our life verses</h2>
-    <figure class="verse rv">
-      <figcaption class="who">Nicca</figcaption>
-      <div class="q" aria-hidden="true">“</div>
-      <blockquote>But do not forget this one thing, dear friends: With the Lord a day is like a thousand years, and a thousand years are like a day.</blockquote>
-      <cite class="label">2 Peter 3:8</cite>
-    </figure>
     <figure class="verse rv">
       <figcaption class="who">Jasper</figcaption>
       <div class="q" aria-hidden="true">“</div>
       <blockquote>But seek first the kingdom of God and his righteousness, and all these things will be added to you.</blockquote>
       <cite class="label">Matthew 6:33</cite>
     </figure>
+    <figure class="verse rv">
+      <figcaption class="who">Nicca</figcaption>
+      <div class="q" aria-hidden="true">“</div>
+      <blockquote>But do not forget this one thing, dear friends: With the Lord a day is like a thousand years, and a thousand years are like a day.</blockquote>
+      <cite class="label">2 Peter 3:8</cite>
+    </figure>
   </div>
 </section>
 
 <!-- ===================== IN / OUT ===================== -->
 <section class="page inout" id="etiquette" aria-labelledby="io-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>A Gentle Reminder</span><span>p. 07</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>A Gentle Reminder</span><span>p. 07</span></div>
   <div class="wrap">
     <header class="inout-head rv">
       <span class="kicker">A gentle reminder</span>
@@ -859,7 +837,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== DRESS CODE ===================== -->
 <section class="page edit" id="dress" aria-labelledby="dress-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>The Edit</span><span>p. 08</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>The Edit</span><span>p. 08</span></div>
   <div class="wrap">
     <header class="edit-head rv">
       <span class="kicker">Attire · The edit</span>
@@ -886,7 +864,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== GIFT ===================== -->
 <section class="page gift" id="gift" aria-labelledby="gift-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>With Gratitude</span><span>p. 09</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>With Gratitude</span><span>p. 09</span></div>
   <div class="wrap narrow rv">
     <span class="kicker">With gratitude</span>
     <h2 class="display" id="gift-h">Gift <em>Guide</em></h2>
@@ -897,7 +875,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== RSVP ===================== -->
 <section class="page rsvp" id="rsvp" aria-labelledby="rsvp-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>Kindly Reply</span><span>p. 10</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>Kindly Reply</span><span>p. 10</span></div>
   <div class="wrap rsvp-grid">
     <div class="rv">
       <span class="kicker">Kindly reply</span>
@@ -922,23 +900,23 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== GALLERY ===================== -->
 <section class="page gallery" id="gallery" aria-labelledby="gal-h">
-  <div class="folio"><span>Nicca &amp; Jasper</span><span>Portfolio</span><span>p. 11</span></div>
+  <div class="folio"><span>Jasper &amp; Nicca</span><span>Portfolio</span><span>p. 11</span></div>
   <div class="wrap">
     <span class="kicker rv">The prenup</span>
     <h2 class="display rv" id="gal-h">Port<em>folio</em></h2>
     <div class="gal">
       <figure class="rv"><button type="button" aria-label="Enlarge: Nicca in a gold gown beside Jasper seated in a carved chair"><div class="ph" data-file="g01.jpg"><img src="images/g01.jpg" alt="Nicca in a gold gown beside Jasper seated in a carved chair" style="object-position:50% 25%" loading="lazy" decoding="async"></div></button><figcaption>No. 01 · The Gilded Hour</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper embracing against a white wall"><div class="ph" data-file="g02.jpg"><img src="images/g02.jpg" alt="Nicca and Jasper embracing against a white wall" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 02 · Close</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper at a wooden table by a paned window"><div class="ph" data-file="g03.jpg"><img src="images/g03.jpg" alt="Nicca and Jasper at a wooden table by a paned window" style="object-position:50% 35%" loading="lazy" decoding="async"></div></button><figcaption>No. 03 · The Window Seat</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca embracing against a white wall"><div class="ph" data-file="g02.jpg"><img src="images/g02.jpg" alt="Jasper and Nicca embracing against a white wall" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 02 · Close</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca at a wooden table by a paned window"><div class="ph" data-file="g03.jpg"><img src="images/g03.jpg" alt="Jasper and Nicca at a wooden table by a paned window" style="object-position:50% 35%" loading="lazy" decoding="async"></div></button><figcaption>No. 03 · The Window Seat</figcaption></figure>
       <figure class="rv"><button type="button" aria-label="Enlarge: Jasper in uniform with Nicca holding red roses on a lawn"><div class="ph" data-file="g04.jpg"><img src="images/g04.jpg" alt="Jasper in uniform with Nicca holding red roses on a lawn" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 04 · In Uniform</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper on a leather chesterfield"><div class="ph" data-file="g05.jpg"><img src="images/g05.jpg" alt="Nicca and Jasper on a leather chesterfield" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 05 · The Parlour</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper embracing outside a white house"><div class="ph" data-file="g06.jpg"><img src="images/g06.jpg" alt="Nicca and Jasper embracing outside a white house" style="object-position:50% 35%" loading="lazy" decoding="async"></div></button><figcaption>No. 06 · The Courtyard</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca on a leather chesterfield"><div class="ph" data-file="g05.jpg"><img src="images/g05.jpg" alt="Jasper and Nicca on a leather chesterfield" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 05 · The Parlour</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca embracing outside a white house"><div class="ph" data-file="g06.jpg"><img src="images/g06.jpg" alt="Jasper and Nicca embracing outside a white house" style="object-position:50% 35%" loading="lazy" decoding="async"></div></button><figcaption>No. 06 · The Courtyard</figcaption></figure>
       <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca on a balcony among palm trees"><div class="ph" data-file="g07.jpg"><img src="images/g07.jpg" alt="Jasper and Nicca on a balcony among palm trees" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 07 · The Balcony</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper seated by a window with yellow flowers"><div class="ph" data-file="g08.jpg"><img src="images/g08.jpg" alt="Nicca and Jasper seated by a window with yellow flowers" style="object-position:50% 35%" loading="lazy" decoding="async"></div></button><figcaption>No. 08 · Golden Afternoon</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper holding hands on a field"><div class="ph" data-file="g09.jpg"><img src="images/g09.jpg" alt="Nicca and Jasper holding hands on a field" style="object-position:50% 40%" loading="lazy" decoding="async"></div></button><figcaption>No. 09 · The Field</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca seated by a window with yellow flowers"><div class="ph" data-file="g08.jpg"><img src="images/g08.jpg" alt="Jasper and Nicca seated by a window with yellow flowers" style="object-position:50% 35%" loading="lazy" decoding="async"></div></button><figcaption>No. 08 · Golden Afternoon</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca holding hands on a field"><div class="ph" data-file="g09.jpg"><img src="images/g09.jpg" alt="Jasper and Nicca holding hands on a field" style="object-position:50% 40%" loading="lazy" decoding="async"></div></button><figcaption>No. 09 · The Field</figcaption></figure>
       <figure class="rv"><button type="button" aria-label="Enlarge: Jasper seated and Nicca standing in a gold gown in a vintage room"><div class="ph" data-file="g10.jpg"><img src="images/g10.jpg" alt="Jasper seated and Nicca standing in a gold gown in a vintage room" style="object-position:50% 40%" loading="lazy" decoding="async"></div></button><figcaption>No. 10 · The Salon</figcaption></figure>
       <figure class="rv"><button type="button" aria-label="Enlarge: Jasper standing and Nicca seated with yellow flowers"><div class="ph" data-file="g11.jpg"><img src="images/g11.jpg" alt="Jasper standing and Nicca seated with yellow flowers" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 11 · The Portrait</figcaption></figure>
-      <figure class="rv"><button type="button" aria-label="Enlarge: Nicca and Jasper smiling together by a white wall"><div class="ph" data-file="g12.jpg"><img src="images/g12.jpg" alt="Nicca and Jasper smiling together by a white wall" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 12 · Smiling Together</figcaption></figure>
+      <figure class="rv"><button type="button" aria-label="Enlarge: Jasper and Nicca smiling together by a white wall"><div class="ph" data-file="g12.jpg"><img src="images/g12.jpg" alt="Jasper and Nicca smiling together by a white wall" style="object-position:50% 30%" loading="lazy" decoding="async"></div></button><figcaption>No. 12 · Smiling Together</figcaption></figure>
     </div>
   </div>
   <dialog class="lb" id="lb" aria-label="Enlarged photo">
@@ -952,7 +930,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
   <div class="wrap rv">
     <span class="label">Until then</span>
     <h2 class="display" style="margin-top:18px">See you <em>on the 30th</em></h2>
-    <p class="script">Nicca &amp; Jasper</p>
+    <p class="script stack">Jasper<span>&amp;</span>Nicca</p>
     <p class="label">Wednesday · December 30, 2026 · 2:00 PM · Patin-ay, Prosperidad</p>
   </div>
 </footer>
