@@ -104,33 +104,45 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .navmenu .label{margin-top:auto;color:#d9c79a}
 html.locked,html.locked body{overflow:hidden}
 
+/* Photo behind a section, under a tinted veil */
+.has-bg{isolation:isolate;overflow:hidden}
+.bgimg{position:absolute;inset:0;z-index:-1}
+.bgimg img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(.75) contrast(1.05)}
+.bgimg::after{content:"";position:absolute;inset:0;background:var(--veil,rgba(27,20,15,.75))}
+
 /* =========================================================
    ENVELOPE INTRO
    ========================================================= */
 .intro{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,16px);
-  padding:20px 12px;overflow:hidden;color:var(--choc);text-align:center;
-  background:radial-gradient(110% 75% at 50% 42%,#fcf9f2 0%,#f4eee1 55%,#e7ddc8 100%);
+  padding:20px 12px;overflow:hidden;isolation:isolate;color:var(--choc);text-align:center;
+  background:#1e1610;
   transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.2,1)}
 .js .intro{display:flex}
+.intro-bg{position:absolute;inset:0;z-index:-1}
+.intro-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:sepia(.28) saturate(.8) contrast(1.02)}
+.intro-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 50% 58%,rgba(30,20,13,.38) 0%,rgba(24,16,10,.55) 55%,rgba(18,12,8,.78) 100%),
+  linear-gradient(180deg,rgba(18,12,8,.7) 0%,rgba(18,12,8,.25) 26%,rgba(18,12,8,.15) 60%,rgba(18,12,8,.75) 100%)}
 .intro.leaving{opacity:0;transform:translateY(-4%) scale(1.03);pointer-events:none}
-.intro-kicker{color:var(--gold-ink)}
-.intro-names{font-family:var(--display);font-size:clamp(26px,4.6vh,44px);font-weight:500;line-height:1;letter-spacing:-.02em;text-transform:uppercase;font-variation-settings:"opsz" 96}
-.intro-names span,.intro-names i{display:block}
-.intro-names i{font-style:italic;font-weight:400;text-transform:none;color:var(--sage);font-size:.62em;line-height:.95}
-.intro-hint{display:inline-flex;align-items:center;gap:12px;color:var(--choc-2)}
+.intro-kicker{color:#e6d3a0;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.intro-names{font-family:var(--display);font-size:clamp(24px,7.2vw,52px);font-weight:600;line-height:1;letter-spacing:-.02em;text-transform:uppercase;font-variation-settings:"opsz" 96}
+.intro-names{white-space:nowrap;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.intro-names i{font-style:italic;font-weight:400;text-transform:none;color:var(--sage-2);margin:0 .14em}
+.intro-hint{display:inline-flex;align-items:center;gap:12px;color:var(--cream);text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .intro-hint::before,.intro-hint::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
 
-.env{position:relative;display:block;flex:none;width:min(92vw,540px,calc((100vh - 250px)*.92));aspect-ratio:764/828;
+.env{position:relative;display:block;flex:none;width:min(92vw,540px,calc((100vh - 190px)*.92));aspect-ratio:764/828;
   padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent}
-@supports (height:100svh){.env{width:min(92vw,540px,calc((100svh - 250px)*.92))}}
-.env:focus-visible{outline-offset:10px}
+@supports (height:100svh){.env{width:min(92vw,540px,calc((100svh - 190px)*.92))}}
+.env:focus{outline:none}
+.env:focus-visible{outline:2px solid rgba(250,245,234,.7);outline-offset:10px}
 .env span,.env svg{position:absolute;display:block}
 .env .lift{transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 .env:hover .lift{translate:0 -1.2%}
 .env.open .lift{translate:0 -9%}
 .env.open .lift.l2{translate:0 -12%;transition-delay:.06s}
 
-.env-back{left:9%;top:44%;width:82%;height:44%;background:linear-gradient(#e3d8c3,#ebe2d0);box-shadow:0 26px 40px -16px rgba(59,34,20,.45),inset 0 14px 26px rgba(59,34,20,.16)}
+.env-back{left:9%;top:44%;width:82%;height:44%;background:linear-gradient(#e3d8c3,#ebe2d0);box-shadow:0 30px 50px -14px rgba(0,0,0,.6),inset 0 14px 26px rgba(59,34,20,.16)}
 .lily{left:5%;top:17%;width:17%;height:37%;overflow:visible}
 
 .lace{left:41.5%;top:9%;width:48.5%;height:56%;rotate:1.5deg;filter:drop-shadow(0 6px 10px rgba(59,34,20,.2))}
@@ -221,7 +233,7 @@ html.locked,html.locked body{overflow:hidden}
 .letter{border:1px solid var(--ink);padding:clamp(30px,7vw,56px) clamp(22px,6vw,52px);background:var(--cream);position:relative;text-align:center}
 .letter::before{content:"";position:absolute;inset:6px;border:1px solid rgba(27,20,15,.3);pointer-events:none}
 .letter .kicker{display:block;margin-bottom:18px}
-.letter .who{font-family:var(--display);font-size:clamp(34px,9.6vw,58px);overflow-wrap:break-word;line-height:1;letter-spacing:-.02em;margin:10px 0 16px}
+.letter .who{font-family:var(--display);font-weight:600;font-variation-settings:"opsz" 28;font-size:clamp(34px,9.6vw,58px);overflow-wrap:break-word;line-height:1;letter-spacing:-.02em;margin:10px 0 16px}
 .letter .who i{display:block;font-weight:400;font-size:.62em;color:var(--sage);margin:6px 0}
 .letter p{font-size:clamp(17px,4.4vw,19px)}
 .letter .when{margin-top:22px;padding-top:20px;border-top:1px solid rgba(27,20,15,.3);font-family:var(--body);font-weight:600;font-size:clamp(17px,4.4vw,20px);line-height:1.5}
@@ -281,6 +293,8 @@ html.locked,html.locked body{overflow:hidden}
 .byline::before,.byline::after{content:"—";margin:0 10px;opacity:.6}
 .story-grid{display:grid;gap:40px;margin-top:56px}
 .story-photo{margin:0}
+.story-more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.story-more .ph{aspect-ratio:3/4}
 .story-photo .ph{aspect-ratio:4/5}
 .story-photo figcaption{margin-top:10px;font-family:var(--label);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--choc-2)}
 .story-text p{font-size:19px;line-height:1.75;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
@@ -301,12 +315,27 @@ html.locked,html.locked body{overflow:hidden}
 @media(min-width:900px){
   .story-grid{grid-template-columns:5fr 6fr 3.2fr;gap:44px;align-items:start}
   .side{position:sticky;top:80px}
+  .story-photos{align-self:stretch;display:flex;flex-direction:column}
+  .story-more{flex:1;display:flex;flex-direction:column;gap:16px;margin-top:18px}
+  .story-more .ph{flex:1 1 0;min-height:240px;aspect-ratio:auto}
+  .story-more .ph img{position:absolute;inset:0}
 }
 
 /* =========================================================
    ENTOURAGE  (styled as a magazine masthead / credits page)
    ========================================================= */
-.cast{background:var(--sage-pale)}
+.cast{background:#1e1610;color:var(--cream);--veil:linear-gradient(180deg,rgba(24,17,11,.9),rgba(24,17,11,.82) 30%,rgba(24,17,11,.86) 70%,rgba(24,17,11,.94))}
+.cast .kicker{color:#d9c79a}
+.cast-head .dek{color:#e3d8c4}
+.cast .credits{border-top-color:var(--cream)}
+.cast .cr{border-bottom-color:rgba(250,245,234,.22)}
+.cast .cr h3{color:var(--sage-2)}
+.cast .cr .sub{color:#d9c79a}
+.cast .cr.split>div+div{border-left-color:rgba(250,245,234,.22)}
+.cr.mirror{grid-template-columns:1fr 1fr;gap:0}
+.cr.mirror>div:first-child{text-align:right;padding-right:clamp(12px,3vw,30px)}
+.cr.mirror>div+div{text-align:left;padding-left:clamp(12px,3vw,30px);border-left:1px solid rgba(250,245,234,.22)}
+.cr.mirror p{font-size:clamp(14px,3.8vw,20px)}
 .cast-head{text-align:center}
 .cast-head h2{font-size:clamp(62px,14vw,140px);margin-top:14px}
 .cast-head .dek{margin-top:14px}
@@ -335,9 +364,20 @@ html.locked,html.locked body{overflow:hidden}
 /* =========================================================
    LIFE VERSES
    ========================================================= */
-.verses{background:var(--paper)}
+.verses{background:#1e1610;color:var(--cream);--veil:linear-gradient(180deg,rgba(24,17,11,.72),rgba(24,17,11,.55) 45%,rgba(24,17,11,.8))}
+.verses .kicker{color:#d9c79a}
+.verses .verse .who{color:var(--sage-2)}
+.verses .verse .q{color:#d9b48a}
+.verses .verse blockquote{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.verses .verse cite{color:#e9d9ab}
+.verse-pair{display:grid;gap:0}
+@media(min-width:860px){
+  .verse-pair{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+  .verse-pair .verse+.verse{margin-top:0;padding-top:0;border-top:0}
+  .verse-pair .verse blockquote{font-size:clamp(26px,2.8vw,38px)}
+}
 .verse{text-align:center;max-width:900px;margin:0 auto}
-.verse+.verse{margin-top:80px;padding-top:80px;border-top:1px solid rgba(27,20,15,.3)}
+.verse+.verse{margin-top:64px;padding-top:64px;border-top:1px solid rgba(250,245,234,.3)}
 .verse .who{font-family:var(--script);font-size:clamp(54px,9vw,88px);line-height:1;color:var(--sage)}
 .verse .q{font-family:var(--display);font-size:120px;line-height:.5;height:44px;color:var(--oxblood);font-style:italic}
 .verse blockquote{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(30px,4.8vw,52px);line-height:1.15;letter-spacing:-.015em;margin-top:18px;text-wrap:balance}
@@ -373,7 +413,11 @@ html.locked,html.locked body{overflow:hidden}
 .chip h3 em{display:block;font-weight:400}
 .chip p{font-size:18px;font-style:italic;margin-top:10px}
 .chip .hex{font-family:var(--label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.theme{margin-top:28px;padding:clamp(26px,5vw,44px) clamp(14px,4vw,40px);background:var(--cream);border:1px solid var(--ink);text-align:center}
+.theme{margin-top:44px;padding:0 clamp(14px,4vw,40px) clamp(28px,5vw,48px);background:var(--cream);border:1px solid var(--ink);text-align:center;overflow:hidden}
+.theme-photo{position:relative;margin:0 calc(-1*clamp(14px,4vw,40px)) 26px;aspect-ratio:16/7}
+.theme-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:sepia(.15) saturate(.9)}
+.theme-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cream) 0%,rgba(250,245,234,0) 14%,rgba(250,245,234,0) 86%,var(--cream) 100%),linear-gradient(180deg,rgba(250,245,234,0) 55%,var(--cream) 100%)}
+@media(max-width:600px){.theme-photo{aspect-ratio:4/3}}
 .theme .label{color:var(--choc)}
 .theme-note{font-family:var(--body);font-style:italic;font-size:clamp(17px,2.4vw,22px);line-height:1.25;margin-top:10px;text-wrap:balance}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 10px;margin-top:28px}
@@ -462,7 +506,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 /* =========================================================
    BACK COVER
    ========================================================= */
-.back{background:var(--choc);color:var(--cream);text-align:center}
+.back{position:relative;background:var(--choc);color:var(--cream);text-align:center;--veil:linear-gradient(180deg,rgba(43,25,15,.82),rgba(43,25,15,.62) 50%,rgba(43,25,15,.85))}
 .back .wrap{padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(80px,12vw,160px)}
 .back h2{font-size:clamp(70px,16vw,200px);line-height:.82}
 .back h2 em{display:block;color:var(--sage-2)}
@@ -491,6 +535,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 
 <!-- ===================== ENVELOPE INTRO ===================== -->
 <div class="intro" id="intro">
+  <div class="intro-bg" aria-hidden="true"><img src="images/g11.jpg" alt=""></div>
   <span class="label intro-kicker">You are invited to the wedding of</span>
   <p class="intro-names"><span>Jasper</span><i>&amp;</i><span>Nicca</span></p>
   <button type="button" class="env" id="env" aria-label="Open the invitation">
@@ -690,10 +735,17 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
     </header>
 
     <div class="story-grid">
+      <div class="story-photos">
       <figure class="story-photo rv">
         <div class="ph" data-file="story.jpg"><img src="images/story.jpg" alt="Nicca in a gold gown and Jasper in a navy suit on a wooden staircase" style="object-position:50% 30%"></div>
         <figcaption>Jasper &amp; Nicca, photographed for their prenup.</figcaption>
       </figure>
+        <div class="story-more rv">
+          <div class="ph" data-file="g04.jpg"><img src="images/g04.jpg" alt="Jasper in uniform with Nicca holding red roses" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+          <div class="ph" data-file="g08.jpg"><img src="images/g08.jpg" alt="Jasper and Nicca seated by a window with yellow flowers" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
+          <div class="ph" data-file="g06.jpg"><img src="images/g06.jpg" alt="Jasper and Nicca embracing outside a white house" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
+        </div>
+      </div>
 
       <div class="story-text rv">
         <p class="lede">Our love story began in the ministry back in 2017. He was a college student, while I was in Senior High School. He was an acoustic guitarist and one of the leaders in Gentouch San Francisco (now Kingdom Builders Center) — one of the familiar “Kuya” in the ministry. We knew each other, but we were never really close.</p>
@@ -726,7 +778,8 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 </article>
 
 <!-- ===================== ENTOURAGE ===================== -->
-<section class="page cast" id="entourage" aria-labelledby="cast-h">
+<section class="page cast has-bg" id="entourage" aria-labelledby="cast-h">
+  <div class="bgimg" aria-hidden="true"><img src="images/g10.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
   <div class="folio"><span>Jasper &amp; Nicca</span><span>Masthead</span><span>p. 05</span></div>
   <div class="wrap">
     <header class="cast-head rv">
@@ -774,12 +827,12 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
         <div><h3>Maid of Honor</h3><p>Queenie Tesado</p></div>
       </div>
 
-      <div class="cr split rv">
+      <div class="cr split mirror rv">
         <div><h3>Groomsmen</h3>
           <p>Aljun Tesado</p><p>Sandie Jay Tesado</p><p>Clerick Cuadrado</p><p>John Almons Monterola</p><p>Junel Salvador</p><p>Jason Tesado</p>
         </div>
         <div><h3>Bridesmaids</h3>
-          <p>Robelen Joy Robles</p><p>Ericka Ubay</p><p>Ellen Mar Havana</p><p>Jeray Consigna</p><p>Jhunaiza Cuadrado</p><p>Erica Perez</p>
+          <p>Robelen Joy Robles</p><p>Ericka Ubay</p><p>Ellen Mae Havana</p><p>Jeray Consigna</p><p>Jhunaiza Cuadrado</p><p>Erica Perez</p>
         </div>
       </div>
 
@@ -810,10 +863,12 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 </section>
 
 <!-- ===================== LIFE VERSES ===================== -->
-<section class="page verses" id="verses" aria-labelledby="verses-h">
+<section class="page verses has-bg" id="verses" aria-labelledby="verses-h">
+  <div class="bgimg" aria-hidden="true"><img src="images/g09.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
   <div class="folio"><span>Jasper &amp; Nicca</span><span>Life Verses</span><span>p. 06</span></div>
   <div class="wrap">
     <h2 class="kicker" id="verses-h" style="text-align:center;margin-bottom:56px">Our life verses</h2>
+    <div class="verse-pair">
     <figure class="verse rv">
       <figcaption class="who">Jasper</figcaption>
       <div class="q" aria-hidden="true">“</div>
@@ -826,6 +881,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
       <blockquote>But do not forget this one thing, dear friends: With the Lord a day is like a thousand years, and a thousand years are like a day.</blockquote>
       <cite class="label">2 Peter 3:8</cite>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -877,19 +933,8 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
       <span class="kicker">Attire · The edit</span>
       <h2 class="display" id="dress-h">Dress <em>Code</em></h2>
     </header>
-    <div class="palette rv">
-      <div class="chip sage">
-        <span class="label">For the ladies</span>
-        <div><h3>Sage <em>Green</em></h3><p>A sage green gown.</p></div>
-        <span class="hex">Swatch no. 01</span>
-      </div>
-      <div class="chip choc">
-        <span class="label">For the gentlemen</span>
-        <div><h3>Chocolate <em>Brown</em></h3><p>A chocolate brown suit.</p></div>
-        <span class="hex">Swatch no. 02</span>
-      </div>
-    </div>
     <div class="theme rv">
+      <div class="theme-photo"><img src="images/g12.jpg" alt="Jasper and Nicca in their prenup outfits" loading="lazy" decoding="async"></div>
       <h3 class="label">Wedding theme</h3>
       <p class="theme-note">Sage green &amp; choco brown — or any shade from our palette.</p>
       <ul class="swatches">
@@ -917,12 +962,12 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
     <p class="lead">Your presence and prayers are a gift to us.</p>
     <p>If you wish, a monetary gift would be warmly appreciated.</p>
     <figure class="qr">
-      <img src="images/gcash-qr.png" alt="GCash and InstaPay QR code for Nicca Tesado" width="432" height="705" loading="lazy" decoding="async">
+      <img src="images/gcash-qr-name.png" alt="GCash and InstaPay QR code for Nicca Tesado" width="552" height="708" loading="lazy" decoding="async">
       <figcaption>
         <span class="label">Account name</span>
         <b>Nicca Tesado</b>
         <span class="qr-note">For gifts through online banking, GCash, or any electronic bank.</span>
-        <a class="qr-save" href="images/gcash-qr.png" download="Jasper-Nicca-GCash-QR.png">Save QR code</a>
+        <a class="qr-save" href="images/gcash-qr-name.png" download="Jasper-Nicca-GCash-QR.png">Save QR code</a>
       </figcaption>
     </figure>
   </div>
@@ -981,7 +1026,8 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 </section>
 
 <!-- ===================== BACK COVER ===================== -->
-<footer class="back">
+<footer class="back has-bg">
+  <div class="bgimg" aria-hidden="true"><img src="images/g07.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
   <div class="wrap rv">
     <span class="label">Until then</span>
     <h2 class="display" style="margin-top:18px">See you <em>on the 30th</em></h2>
@@ -1067,7 +1113,6 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
   }
   if(intro && location.hash.length<2){
     doc.classList.add('locked');
-    try{ env.focus({preventScroll:true}); }catch(e){}
     env.addEventListener('click',function(){
       if(env.classList.contains('open')) return;
       env.classList.add('open');
