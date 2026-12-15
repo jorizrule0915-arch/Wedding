@@ -371,6 +371,16 @@ html.locked,html.locked body{overflow:hidden}
 .verses .verse blockquote{text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .verses .verse cite{color:#e9d9ab}
 .verse-pair{display:grid;gap:0}
+/* Phones: Jasper's verse top-left over him, Nicca's bottom-right over her */
+@media(max-width:859px){
+  .verses .bgimg img{object-position:42% 30%!important}
+  .verse-pair .verse{max-width:74%;margin:0}
+  .verse-pair .verse:first-child{text-align:left;justify-self:start}
+  .verse-pair .verse+.verse{text-align:right;justify-self:end;margin-top:clamp(140px,38vh,320px);padding-top:0;border-top:0}
+  .verse-pair .verse .q{font-size:84px;height:30px;margin-top:4px}
+  .verse-pair .verse blockquote{font-size:clamp(23px,6.4vw,32px);margin-top:14px}
+  .verse-pair .verse .who{font-size:clamp(48px,13vw,70px)}
+}
 @media(min-width:860px){
   .verse-pair{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
   .verse-pair .verse+.verse{margin-top:0;padding-top:0;border-top:0}
@@ -1120,7 +1130,6 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
       setTimeout(function(){
         window.scrollTo(0,0);
         intro.classList.add('leaving'); doc.classList.remove('locked'); lit(); fit();
-        var b=document.querySelector('#topnav .brand'); if(b) b.focus({preventScroll:true});
       }, reduce?0:1000);
       setTimeout(function(){ intro.remove(); }, reduce?60:2100);
     });
