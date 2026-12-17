@@ -477,6 +477,12 @@ fieldset{border:0;margin:34px 0 0;padding:0;min-width:0}
 .rules{margin-top:26px;font-size:17px;font-style:italic;color:var(--choc-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:26px;padding:0 28px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font-family:var(--label);font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;text-decoration:none}
 .btn:disabled{background:transparent;color:var(--choc-2);border-style:dashed;cursor:not-allowed}
+textarea{width:100%;padding:10px 2px;font:inherit;font-family:var(--body);font-size:19px;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;resize:vertical}
+textarea::placeholder{color:rgba(27,20,15,.4);font-style:italic}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[aria-busy=true]{opacity:.6;cursor:wait}
+.note.ok{color:var(--sage)}
+.note:empty{display:none}
 .note{margin-top:12px;text-align:center;font-family:var(--label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood)}
 @media(min-width:900px){.rsvp-grid{grid-template-columns:1fr 1fr;gap:80px;align-items:start}}
 
@@ -521,7 +527,8 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
 .back h2{font-size:clamp(70px,16vw,200px);line-height:.82}
 .back h2 em{display:block;color:var(--sage-2)}
 .back .script{font-size:clamp(48px,9vw,84px);line-height:1;margin-top:34px}
-.back .script.stack span{display:block;font-size:.6em;line-height:1.1;color:var(--sage-2)}
+.back .script.oneline{white-space:nowrap;font-size:clamp(34px,10vw,84px)}
+.back .script.oneline span{font-size:.75em;color:var(--sage-2)}
 .back p{margin-top:20px}
 .back .label{color:#d9c79a}
 
@@ -680,7 +687,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
         <h2 class="kicker" id="letter-h">Letter from the couple</h2>
         <p>Together with their families</p>
         <p class="who">Jasper Leuterio <i>&amp;</i> Nicca Tesado</p>
-        <p>invite you to celebrate the day God brings us together as husband and wife.</p>
+        <p>invite you to celebrate the day God brings them together as husband and wife.</p>
         <p class="when">Wednesday, December 30, 2026<br>at 2:00 PM<br>PLC, Brgy. Patin-ay, Prosperidad,<br>Agusan del Sur</p>
         <p class="sig">Jasper &amp; Nicca</p>
       </div>
@@ -959,7 +966,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
     <figure class="edit-art rv" id="edit-art">
       <div class="ph" data-file="dress-code.jpg"><img src="images/dress-code.jpg" alt="Illustration of guests in a sage green gown and a chocolate brown suit" data-optional></div>
     </figure>
-    <p class="reserve rv"><small>Please note</small>White and ivory are reserved for the bride.</p>
+    <p class="reserve rv"><small>Please note</small>White is reserved for the bride.</p>
   </div>
 </section>
 
@@ -992,7 +999,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
       <h2 class="display" id="rsvp-h">RS<em>VP</em></h2>
       <p class="dek">No plus-ones, please. Replies are for invited adults and for children with entourage roles.</p>
     </div>
-    <form class="rv" action="#" onsubmit="return false" novalidate>
+    <form class="rv" id="rsvp-form" action="/api/rsvp" method="post" novalidate>
       <div class="field">
         <label class="l" for="guest">Guest name</label>
         <input type="text" id="guest" name="guest" autocomplete="name" placeholder="Your full name">
@@ -1002,8 +1009,13 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
         <label class="opt"><input type="radio" name="attend" value="attending"> Joyfully attending</label>
         <label class="opt"><input type="radio" name="attend" value="declining"> Regretfully declining</label>
       </fieldset>
-      <button class="btn" type="button" disabled aria-describedby="rsvp-note">Confirm your attendance</button>
-      <p class="note" id="rsvp-note">Online replies are not yet open</p>
+      <div class="field" style="margin-top:34px">
+        <label class="l" for="msg">A note for the couple <span style="letter-spacing:.1em;text-transform:none;font-weight:400">(optional)</span></label>
+        <textarea id="msg" name="message" rows="3" maxlength="500" placeholder="Your wishes…"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="rsvp-btn" aria-describedby="rsvp-note">Confirm your attendance</button>
+      <p class="note" id="rsvp-note" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -1041,7 +1053,7 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
   <div class="wrap rv">
     <span class="label">Until then</span>
     <h2 class="display" style="margin-top:18px">See you <em>on the 30th</em></h2>
-    <p class="script stack">Jasper<span>&amp;</span>Nicca</p>
+    <p class="script oneline">Jasper <span>&amp;</span> Nicca</p>
     <p class="label">Wednesday · December 30, 2026 · 2:00 PM · Patin-ay, Prosperidad</p>
   </div>
 </footer>
@@ -1199,6 +1211,27 @@ dialog.lb button{min-height:48px;padding:0 24px;border:1px solid #f2eadb;backgro
   });
   document.getElementById('lb-close').addEventListener('click',function(){lb.close()});
   lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
+
+  /* RSVP -> /api/rsvp (read on the admin page) */
+  var rf=document.getElementById('rsvp-form'), rb=document.getElementById('rsvp-btn'), rn=document.getElementById('rsvp-note');
+  function rsvpNote(t,ok){ rn.textContent=t; rn.classList.toggle('ok',!!ok); }
+  rf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=rf.guest.value.trim(), at=rf.querySelector('input[name=attend]:checked');
+    if(name.length<2){ rsvpNote('Please enter your full name'); rf.guest.focus(); return; }
+    if(!at){ rsvpNote('Please choose whether you will attend'); return; }
+    rb.disabled=true; rb.setAttribute('aria-busy','true'); rsvpNote('Sending…',true);
+    fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,attend:at.value,message:rf.message.value,website:rf.website.value})})
+    .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok,d:d}; }); })
+    .then(function(x){
+      if(!x.ok) throw new Error(x.d.error||'Something went wrong. Please try again.');
+      rsvpNote(x.d.updated?'Your reply has been updated. Thank you!':(at.value==='attending'?'Thank you! We can’t wait to see you.':'Thank you for letting us know. You will be missed.'),true);
+      rb.textContent='Reply sent';
+    })
+    .catch(function(err){ rsvpNote(err.message||'Could not send. Please check your connection.'); rb.disabled=false; })
+    .then(function(){ rb.removeAttribute('aria-busy'); });
+  });
 })();
 </script>
 </body>
