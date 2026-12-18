@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f2eadb;--cream:#faf5ea;--ink:#1b140f;--choc:#3b2214;--choc-2:#6b4a35;--sage:#5c6244;--sage-2:#9aa383;--gold-ink:#8a6a2f;--oxblood:#7a2a22;--line:rgba(27,20,15,.16)}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:Lora,Georgia,serif;font-size:17px;line-height:1.5;min-height:100vh}
@@ -177,7 +178,7 @@ footer{padding:40px 0 60px;text-align:center}
   function load(extra){
     return call(extra||{}).then(function(d){
       entries=d.entries||[]; sessionStorage.setItem(KEY,pw);
-      $('gate').hidden=true; $('dash').hidden=false; render();
+      if(!$("gate").hidden){ $("gate").hidden=true; $("dash").hidden=false; $("pw").value=""; window.scrollTo(0,0); } render();
       $('updated').textContent='Last refreshed '+new Date().toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'});
     });
   }
